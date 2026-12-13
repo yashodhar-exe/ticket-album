@@ -1,12 +1,21 @@
+import { apiUrl } from './client';
+
+function normalizeTicket(ticket) {
+  return {
+    ...ticket,
+    imageUrl: apiUrl(ticket.imageUrl),
+  };
+}
+
 export async function fetchTickets() {
-  const res = await fetch('/api/tickets', {
+  const res = await fetch(apiUrl('/api/tickets'), {
     credentials: 'include',
   });
   const data = await res.json();
   if (!res.ok) {
     throw new Error(data.error || 'Failed to load tickets');
   }
-  return data.tickets || [];
+  return (data.tickets || []).map(normalizeTicket);
 }
 
 export async function uploadTickets(files, { month, year }) {
@@ -18,7 +27,7 @@ export async function uploadTickets(files, { month, year }) {
     formData.append('tickets', file);
   }
 
-  const res = await fetch('/api/tickets', {
+  const res = await fetch(apiUrl('/api/tickets'), {
     method: 'POST',
     credentials: 'include',
     body: formData,
@@ -28,11 +37,11 @@ export async function uploadTickets(files, { month, year }) {
   if (!res.ok) {
     throw new Error(data.error || 'Failed to upload tickets');
   }
-  return data.tickets || [];
+  return (data.tickets || []).map(normalizeTicket);
 }
 
 export async function deleteTicket(id) {
-  const res = await fetch(`/api/tickets/${id}`, {
+  const res = await fetch(apiUrl(`/api/tickets/${id}`), {
     method: 'DELETE',
     credentials: 'include',
   });

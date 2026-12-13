@@ -1,5 +1,7 @@
+import { apiUrl } from './client';
+
 export async function fetchCurrentUser() {
-  const res = await fetch('/api/auth/me', {
+  const res = await fetch(apiUrl('/api/auth/me'), {
     credentials: 'include',
   });
   const data = await res.json();
@@ -10,7 +12,7 @@ export async function fetchCurrentUser() {
 }
 
 export async function registerUser({ name, password, confirmPassword }) {
-  const res = await fetch('/api/auth/register', {
+  const res = await fetch(apiUrl('/api/auth/register'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -24,7 +26,7 @@ export async function registerUser({ name, password, confirmPassword }) {
 }
 
 export async function loginUser({ name, password }) {
-  const res = await fetch('/api/auth/login', {
+  const res = await fetch(apiUrl('/api/auth/login'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     credentials: 'include',
@@ -38,7 +40,7 @@ export async function loginUser({ name, password }) {
 }
 
 export async function logoutUser() {
-  const res = await fetch('/api/auth/logout', {
+  const res = await fetch(apiUrl('/api/auth/logout'), {
     method: 'POST',
     credentials: 'include',
   });
